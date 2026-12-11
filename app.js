@@ -453,7 +453,10 @@ function SectionTab({ section, exercises, config, checked, onCheck, todayLogged 
                   <div style=${styles.repBadge}>
                     <div style=${{...styles.repNum, fontSize:"1.15rem"}}>${cfg.sets ?? ex.defaultSets}×${reps}</div>
                     <div style=${styles.repUnit}>SETS×REPS</div>
-                    ${ex.hasWeight && html`<div style=${styles.weightBadge}>${cfg.weight ?? ex.defaultWeight} LBS</div>`}
+                    ${ex.hasWeight && html`<div style=${styles.weightBlock}>
+                      <div style=${styles.weightNum}>${cfg.weight ?? ex.defaultWeight}</div>
+                      <div style=${styles.weightUnit}>LBS</div>
+                    </div>`}
                   </div>
                 ` : html`
                   <div style=${styles.repBadge}>
@@ -719,10 +722,12 @@ const styles = {
   exNameDone: { textDecoration:"line-through", color:"#8a8a8a" },
   exMuscle: { fontSize:10, color:"#9aab8a", letterSpacing:"0.1em", textTransform:"uppercase", marginBottom:4 },
   exTip: { fontSize:11, color:"#a3ab98", lineHeight:1.5 },
-  repBadge: { textAlign:"center", minWidth:36 },
+  repBadge: { textAlign:"center", minWidth:64 },
   repNum: { fontSize:"1.4rem", fontWeight:800, color:"#c8b89a", lineHeight:1 },
   repUnit: { fontSize:8, color:"#8a8a8a", letterSpacing:"0.12em" },
-  weightBadge: { fontSize:10, fontWeight:700, color:"#8fa068", marginTop:2 },
+  weightBlock: { marginTop:8, paddingTop:6, borderTop:"1px solid #3a4a30" },
+  weightNum: { fontSize:"2.2rem", fontWeight:900, color:"#b5cc82", lineHeight:1 },
+  weightUnit: { fontSize:11, fontWeight:700, color:"#9aab8a", letterSpacing:"0.12em", marginTop:2 },
 
   filterRow: { display:"flex", gap:6, padding:"14px 0 10px", flexWrap:"wrap" },
   pill: { padding:"5px 10px", background:"#1a1c18", border:"1px solid #333", color:"#999", fontSize:10, letterSpacing:"0.12em", cursor:"pointer", borderRadius:2 },
